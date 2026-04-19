@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adithya Raghu — Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #141414;
+      --bg3: #1a1a1a;
+      --border: #252525;
+      --amber: #e8a040;
+      --amber-dim: #9e6a22;
+      --text: #d4cfc8;
+      --text-dim: #6e6860;
+      --text-mid: #9c9488;
+      --white: #f0ece5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ---- NOISE OVERLAY ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--amber); }
+
+    /* ---- HERO ---- */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 4rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border);
+      opacity: 0.5;
+    }
+
+    .hero-grid-line:nth-child(1) { left: 25%; }
+    .hero-grid-line:nth-child(2) { left: 50%; }
+    .hero-grid-line:nth-child(3) { left: 75%; }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--amber);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      margin-top: 2rem;
+      max-width: 520px;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .chip {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 2px;
+      color: var(--text-dim);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .chip:hover { border-color: var(--amber-dim); color: var(--amber); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.2s forwards;
+    }
+
+    .hero-scroll span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ---- SECTIONS ---- */
+    section {
+      padding: 7rem 4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--amber);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 200px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+
+    /* ---- ABOUT ---- */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      line-height: 1.85;
+    }
+
+    .about-text p strong {
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      padding: 1.8rem;
+      background: var(--bg2);
+      transition: border-color 0.3s;
+    }
+
+    .stat-box:hover { border-color: var(--amber-dim); }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+    }
+
+    /* ---- EXPERIENCE ---- */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: -4rem;
+      top: 0; bottom: 0;
+      width: 0;
+      background: rgba(232,160,64,0.03);
+      transition: width 0.4s;
+    }
+
+    .exp-item:hover::before { width: calc(100% + 8rem); }
+
+    .exp-meta { padding-top: 0.2rem; }
+
+    .exp-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--amber);
+      letter-spacing: 0.1em;
+    }
+
+    .exp-company {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-top: 0.4rem;
+    }
+
+    .exp-location {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+    }
+
+    .exp-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .exp-bullets { list-style: none; }
+
+    .exp-bullets li {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      padding: 0.3rem 0 0.3rem 1.2rem;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--amber-dim);
+      font-size: 0.75rem;
+    }
+
+    /* ---- PROJECTS ---- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+
+    .project-card {
+      background: var(--bg);
+      padding: 2.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+      transform-origin: left;
+    }
+
+    .project-card:hover { background: var(--bg2); }
+    .project-card:hover::after { transform: scaleX(1); }
+
+    .project-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .project-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--amber-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .ptag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      border-radius: 1px;
+    }
+
+    /* ---- SKILLS ---- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .skill-group {
+      background: var(--bg);
+      padding: 2.5rem;
+      transition: background 0.3s;
+    }
+
+    .skill-group:hover { background: var(--bg2); }
+
+    .skill-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--amber);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .skill-list li {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .skill-list li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--amber-dim);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ---- CONTACT ---- */
+    #contact {
+      text-align: center;
+      padding: 8rem 4rem;
+    }
+
+    .contact-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-title em { color: var(--amber); font-style: italic; }
+
+    .contact-sub {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-bottom: 3rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.25rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .contact-link:hover { color: var(--amber); border-color: var(--amber); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+    }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 2rem 4rem; }
+      section { padding: 5rem 2rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">Adithya Raghu</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid-line"></div>
+    <div class="hero-grid-line"></div>
+    <div class="hero-grid-line"></div>
+
+    <p class="hero-tag">MSc Robotics · University of Bristol</p>
+    <h1 class="hero-name">Adithya<br><em>Raghu</em></h1>
+    <p class="hero-sub">
+      Mechanical and robotics engineer with hands-on experience across real-time systems, manufacturing, data-driven operations, and customer-facing roles. Built things that move, systems that think, and dashboards that inform.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">Robotics & AI</span>
+      <span class="chip">Systems Engineering</span>
+      <span class="chip">Manufacturing</span>
+      <span class="chip">Data & Operations</span>
+      <span class="chip">Aerospace</span>
+      <span class="chip">UAE · UK</span>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">01 — About</p>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I am a graduate engineer with an <strong>MSc in Robotics from the University of Bristol</strong> and a <strong>BTech in Mechanical Engineering (First Class) from NIT Karnataka</strong>. My work sits at the intersection of hardware, software, and the humans who use both.
+        </p>
+        <p>
+          My engineering career started on the shop floor at Precision Industries in Dubai, optimising CNC processes and running generator commissioning. It moved through <strong>Caterpillar</strong>, where I worked on engine diagnostics and automated telematics reporting, and through a commercial analyst role at <strong>Modern Vending LLC</strong>, where I built Power BI dashboards and drove client growth across the Middle East.
+        </p>
+        <p>
+          Most recently I built and deployed a <strong>real-time AI coaching robot</strong> for my MSc dissertation, achieving a 19.2% frame rate improvement and 73.6% latency reduction on a live robotic system. I also represented <strong>Meta AI</strong> as a brand ambassador at Sunglass Hut, where I hit top performer status within three months of joining.
+        </p>
+        <p>
+          Outside work: <strong>Formula 1, strength training, cars, and fragrance</strong>. I like things that are engineered well.
+        </p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-box">
+          <div class="stat-num">+19.2%</div>
+          <div class="stat-label">Frame Rate Improvement<br>MSc Dissertation</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">−73.6%</div>
+          <div class="stat-label">Latency Reduction<br>Real-Time AI System</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">12%</div>
+          <div class="stat-label">Downtime Reduction<br>Caterpillar Inc.</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">New Clients Onboarded<br>Modern Vending LLC</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">02 — Experience</p>
+    <h2 class="section-title reveal">Where I've<br><em style="font-style:italic; color:var(--amber)">worked</em></h2>
+
+    <div class="exp-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Oct 2025 — Mar 2026</div>
+          <div class="exp-company">Sunglass Hut</div>
+          <div class="exp-location">Bristol, United Kingdom</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Meta AI Ambassador · Retail Sales Associate</div>
+          <ul class="exp-bullets">
+            <li>Drove sales through consultative customer analysis and KPI-focused strategies, achieving a CareKits attachment rate of 30%, multi-item sales of 20%, and unit productivity of 0.7.</li>
+            <li>Applied upselling and cross-selling techniques while managing customer interactions and delivering high quality service in a fast-paced environment.</li>
+            <li>Reached top performer status within three months of joining as a Christmas temp and was offered a full-time contract.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">May 2023 — Aug 2023</div>
+          <div class="exp-company">Modern Vending LLC</div>
+          <div class="exp-location">Dubai, UAE</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Intern Analyst</div>
+          <ul class="exp-bullets">
+            <li>Analysed 2+ years of operational and sales data using Excel, Python, and SQL to track KPIs and identify performance trends across Middle East operations.</li>
+            <li>Supported client acquisition and expansion initiatives, contributing to onboarding of 5+ new clients through data-backed insights and technical solution presentations.</li>
+            <li>Developed structured reports and Power BI dashboards to improve performance visibility, supporting data-driven decisions across multiple regional locations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Apr 2022 — Jul 2022</div>
+          <div class="exp-company">Caterpillar Inc.</div>
+          <div class="exp-location">Sharjah, UAE</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Systems and Data Engineering Intern</div>
+          <ul class="exp-bullets">
+            <li>Automated VisionLink telematics reporting with Python, SQL, MATLAB and Power BI, cutting manual effort by 30% and improving data accuracy for diagnostics and performance analysis.</li>
+            <li>Supported engine assembly, disassembly and commissioning using structured test plans aligned with engineering reliability standards.</li>
+            <li>Used SIS workflows for calibration and root cause analysis, contributing to a 12% downtime reduction and generating traceable diagnostic reports.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Apr 2021 — Jul 2021</div>
+          <div class="exp-company">Precision Industries LLC</div>
+          <div class="exp-location">Dubai, UAE</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Manufacturing and Process Engineering Intern</div>
+          <ul class="exp-bullets">
+            <li>Optimised CNC parameters and G-code, improving runtime efficiency by 15% and maintaining structured QA documentation.</li>
+            <li>Delivered AutoCAD redesign of a Euro 6 compliant NOx muffler achieving a 20% emissions improvement, recording specs, acceptance criteria and test results.</li>
+            <li>Led generator QA and commissioning under load, creating traceable reports to support safe, repeatable operation.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">03 — Projects</p>
+    <h2 class="section-title reveal">Things I've<br><em style="font-style:italic; color:var(--amber)">built</em></h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-num">01</div>
+        <div class="project-title">F1 Front Wing CFD Optimisation</div>
+        <div class="project-period">Oct 2025 — Nov 2025</div>
+        <p class="project-desc">Designed a multi-element F1 front wing in Fusion 360 and ran CFD simulations in SimScale using the k-omega SST model. Conducted iterative aerodynamic optimisation through data-driven analysis, improving downforce-to-drag efficiency and validating results against engineering performance targets.</p>
+        <div class="project-tags">
+          <span class="ptag">Fusion 360</span>
+          <span class="ptag">SimScale</span>
+          <span class="ptag">CFD</span>
+          <span class="ptag">Aerodynamics</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">02</div>
+        <div class="project-title">FEA Analysis of Metal Bracket</div>
+        <div class="project-period">Aug 2025</div>
+        <p class="project-desc">Modelled a sheet metal L-bracket in Fusion 360 with defined bend allowances and precision hole geometry. Performed static stress FEA under a 150N load to evaluate von Mises stress, displacement, and safety factor. Validated structural performance against material yield criteria and manufacturing standards.</p>
+        <div class="project-tags">
+          <span class="ptag">Fusion 360</span>
+          <span class="ptag">FEA</span>
+          <span class="ptag">Structural Analysis</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">03</div>
+        <div class="project-title">Mobile Coaching Robot</div>
+        <div class="project-period">Feb 2024 — Sep 2024</div>
+        <p class="project-desc">MSc dissertation. Developed a real-time AI posture monitoring system on a humanoid robot using Python, ROS1 C++, OpenCV and MediaPipe. Processed 10,000+ skeletal datapoints through MQTT JSON pipelines with state machine logic. Achieved +19.2% frame rate improvement, -73.6% latency reduction and 80% positive user engagement.</p>
+        <div class="project-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">ROS1</span>
+          <span class="ptag">OpenCV</span>
+          <span class="ptag">MediaPipe</span>
+          <span class="ptag">C++</span>
+          <span class="ptag">Linux</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">04</div>
+        <div class="project-title">Pneu Net Soft Gripper</div>
+        <div class="project-period">Jan 2024 — May 2024</div>
+        <p class="project-desc">Fabricated pneumatic actuators using Ecoflex 00-30 and evaluated designs via curvature modelling and uniformity checks. Built a Python and OpenCV metrology pipeline for deformation and fatigue testing. Reduced deformation time to 1.85s and improved repeatability through tolerance refinement and defect prevention methods.</p>
+        <div class="project-tags">
+          <span class="ptag">Fabrication</span>
+          <span class="ptag">Python</span>
+          <span class="ptag">OpenCV</span>
+          <span class="ptag">Soft Robotics</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">05</div>
+        <div class="project-title">Serial and Parallel Robot Kinematics</div>
+        <div class="project-period">Nov 2023 — Jan 2024</div>
+        <p class="project-desc">Modelled and analysed forward and inverse kinematics of 5-DOF manipulators using MATLAB Simulink. Developed Jacobian-based trajectory planning algorithms improving precision and motion control. Simulated manipulator behaviour and validated results through debugging, convergence testing, and iterative refinement.</p>
+        <div class="project-tags">
+          <span class="ptag">MATLAB</span>
+          <span class="ptag">Simulink</span>
+          <span class="ptag">Kinematics</span>
+          <span class="ptag">Control Systems</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">06</div>
+        <div class="project-title">BAJA NITK Racing</div>
+        <div class="project-period">Jan 2022 — Jun 2022</div>
+        <p class="project-desc">Collaborated in a multidisciplinary team to design and fabricate a single-seater all-terrain vehicle for SAE BAJA. Modelled suspension, steering and chassis subsystems in SolidWorks and validated frame rigidity through FEA simulations. Assisted in drivetrain selection, torque calculations, cost estimation, and endurance performance evaluation.</p>
+        <div class="project-tags">
+          <span class="ptag">SolidWorks</span>
+          <span class="ptag">FEA</span>
+          <span class="ptag">Vehicle Design</span>
+          <span class="ptag">SAE BAJA</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">04 — Skills</p>
+    <h2 class="section-title reveal">What I<br><em style="font-style:italic; color:var(--amber)">know</em></h2>
+
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Engineering</div>
+        <ul class="skill-list">
+          <li>Systems design and integration</li>
+          <li>Hardware-software integration</li>
+          <li>Sensor and actuator integration</li>
+          <li>Real-time processing</li>
+          <li>CNC machining and G-code</li>
+          <li>Commissioning and QA</li>
+          <li>Root cause analysis</li>
+          <li>FEA and CFD simulation</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Programming and Tools</div>
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>C++ / ROS1</li>
+          <li>MATLAB / Simulink</li>
+          <li>SQL</li>
+          <li>OpenCV / MediaPipe</li>
+          <li>Fusion 360 / AutoCAD</li>
+          <li>SolidWorks</li>
+          <li>Linux</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Data and Reporting</div>
+        <ul class="skill-list">
+          <li>Power BI</li>
+          <li>Excel (advanced)</li>
+          <li>Dashboard development</li>
+          <li>KPI tracking</li>
+          <li>Stakeholder reporting</li>
+          <li>Executive presentations</li>
+          <li>PowerPoint / Word</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Operations</div>
+        <ul class="skill-list">
+          <li>Process improvement</li>
+          <li>Production planning</li>
+          <li>Test plan development</li>
+          <li>Performance monitoring</li>
+          <li>Zero defect methodology</li>
+          <li>ISO9000 awareness</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Sales and Commercial</div>
+        <ul class="skill-list">
+          <li>Consultative selling</li>
+          <li>Client acquisition</li>
+          <li>Customer needs analysis</li>
+          <li>Upselling / cross-selling</li>
+          <li>Technical presentations</li>
+          <li>Stakeholder engagement</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Soft Skills</div>
+        <ul class="skill-list">
+          <li>Cross-cultural communication</li>
+          <li>Analytical thinking</li>
+          <li>Problem solving</li>
+          <li>Adaptability</li>
+          <li>Self-starter</li>
+          <li>Attention to detail</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="contact-title reveal">Let's<br><em>connect</em></h2>
+    <p class="contact-sub reveal">Open to graduate roles and internships across engineering, operations, and tech in the UK and UAE.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:adirag0509@gmail.com" class="contact-link">adirag0509@gmail.com</a>
+      <a href="https://www.linkedin.com/in/adithya-raghu-4b0018194/" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://github.com/adirag0509" target="_blank" class="contact-link">GitHub</a>
+      <a href="tel:+447395329195" class="contact-link">+44 7395 329195</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Adithya Raghu — 2026</span>
+    <span>MSc Robotics · University of Bristol</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Stagger siblings within same parent
+    document.querySelectorAll('.projects-grid, .skills-grid, .about-stats').forEach(grid => {
+      const children = grid.querySelectorAll('.reveal');
+      children.forEach((child, i) => {
+        child.style.transitionDelay = `${i * 80}ms`;
+      });
+    });
+  </script>
+
+</body>
+</html>
